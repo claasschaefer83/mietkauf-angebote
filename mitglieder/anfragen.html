@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meine Anfragen – Mitgliederbereich | mietkauf-angebote.de</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="../assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/member.css">
+</head>
+<body class="app">
+<div class="app-backdrop"></div>
+<div class="app-shell">
+
+  <aside class="app-sidebar">
+    <a href="/" class="brand"><span class="logo-mark">MK</span> mietkauf-angebote.de</a>
+    <nav class="app-nav">
+      <div class="group-label">Mein Bereich</div>
+      <a href="dashboard.html"><span class="ic">🏠</span>Übersicht</a>
+      <a href="anfragen.html" class="active"><span class="ic">📨</span>Meine Anfragen<span class="badge">3</span></a>
+      <a href="premium-tool.html"><span class="ic">⭐</span>Premium-Kontakttool</a>
+      <a href="downloads.html"><span class="ic">📁</span>Vertragsdokumente</a>
+      <a href="infobereich.html"><span class="ic">💡</span>Infobereich</a>
+    </nav>
+    <div class="side-foot">
+      <div class="user">
+        <div class="av">MM</div>
+        <div><b>Max Mustermann</b><span>Premium-Mitglied</span></div>
+      </div>
+      <a href="/premium/logout/">Abmelden →</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <button class="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+      <h1>Meine Anfragen</h1>
+      <span class="spacer"></span>
+      <button class="tb-btn" data-open="#m-new-request">＋ Neue Anfrage</button>
+    </div>
+    <main class="app-content">
+      <div class="hint-banner"><span class="ic">💬</span><div>Ihre Anfragen werden direkt an unser Mietkauf-Team übermittelt. Antworten erscheinen hier und zusätzlich per E-Mail.</div></div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Meine Immobilien-Anfragen</h2><span class="spacer"></span>
+          <select class="app-field" style="margin:0;width:auto;padding:8px 12px"><option>Alle Status</option><option>Wartet auf Antwort</option><option>Antwort erhalten</option><option>Abgeschlossen</option></select>
+        </div>
+        <div class="req-list">
+          <div class="req-item">
+            <img class="thumb" src="../anzeigen/mietkauf-hannover-neues-townhouse-81901.jpg" alt="">
+            <div class="meta"><b>Neues Townhouse, 5 Zi. · Hannover</b><span>MK-28092043-26 · 184 m² · 1.069 m² Grundstück</span></div>
+            <div class="right"><span class="chip chip-active">Antwort erhalten</span><span class="date">25.06.2026</span></div>
+          </div>
+          <div class="req-item">
+            <img class="thumb" src="../anzeigen/mietkauf-handeloh-einzelnes-townhouse-81721.jpg" alt="">
+            <div class="meta"><b>Einzelnes Townhouse, 5 Zi. · Handeloh</b><span>MK-28030303-26 · 161 m² · 763 m² Grundstück</span></div>
+            <div class="right"><span class="chip chip-active">Antwort erhalten</span><span class="date">24.06.2026</span></div>
+          </div>
+          <div class="req-item">
+            <img class="thumb" src="../anzeigen/mietkauf-kassel-moderne-maisonette-wohnung-105928.jpg" alt="">
+            <div class="meta"><b>Moderne Maisonette, 3 Zi. · Kassel</b><span>MK-36333304-26 · 78 m² · Terrasse</span></div>
+            <div class="right"><span class="chip chip-wait">Wartet auf Antwort</span><span class="date">22.06.2026</span></div>
+          </div>
+          <div class="req-item">
+            <img class="thumb" src="../anzeigen/mietkauf-leipzig-alte-dachgeschosswohnung-124592.jpg" alt="">
+            <div class="meta"><b>Dachgeschosswohnung, 4 Zi. · Leipzig</b><span>MK-42735056-26 · 129 m² · Balkon</span></div>
+            <div class="right"><span class="chip chip-done">Abgeschlossen</span><span class="date">14.06.2026</span></div>
+          </div>
+          <div class="req-item">
+            <img class="thumb" src="../anzeigen/mietkauf-flensburg-einzelne-eigentumswohnung-58051.jpg" alt="">
+            <div class="meta"><b>Eigentumswohnung, 3 Zi. · Flensburg</b><span>MK-19911493-26 · 78 m² · Balkon</span></div>
+            <div class="right"><span class="chip chip-closed">Nicht verfügbar</span><span class="date">09.06.2026</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="modal" id="m-new-request">
+  <div class="modal-card">
+    <div class="m-head"><h3>Neue Anfrage stellen</h3><button class="x" data-close>×</button></div>
+    <form class="app-form" action="/premium/anfrage/" method="post">
+      <div class="m-body">
+        <div class="app-field"><label>Objekt-ID oder Link</label><input name="objekt" type="text" placeholder="z. B. MK-28092043-26" required><div class="hint">Die ID finden Sie auf jeder Anzeige oben.</div></div>
+        <div class="app-field"><label>Ihre Nachricht an das Mietkauf-Team</label><textarea name="nachricht" placeholder="z. B. Ist bei diesem Objekt ein Mietkauf mit 10 Jahren Laufzeit möglich? Wie hoch wäre die monatliche Rate?" required></textarea></div>
+        <div class="app-field"><label>Gewünschte Rückmeldung</label><select name="kanal"><option>Per E-Mail &amp; im Portal</option><option>Nur im Portal</option><option>Telefonisch (Rückruf)</option></select></div>
+      </div>
+      <div class="m-foot"><button type="button" class="btn btn--ghost" data-close>Abbrechen</button><button type="submit" class="btn btn--cta">Anfrage senden</button></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/member.js"></script>
+</body>
+</html>

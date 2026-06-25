@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Keine Indexierung von Parameter-/Funktionsseiten
+Disallow: /lead/
+Disallow: /premium/
+Disallow: /*?*sort=
+Disallow: /*?*page=
+
+# KI-/Scraper-Bots optional drosseln (bei Bedarf entkommentieren)
+# User-agent: GPTBot
+# Disallow: /
+
+Sitemap: https://www.mietkauf-angebote.de/sitemap.xml

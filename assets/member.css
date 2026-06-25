@@ -1,0 +1,161 @@
+/* ==========================================================================
+   mietkauf-angebote.de – Mitgliederbereich (App-Shell)
+   Ergänzt assets/style.css – nutzt dieselben CSS-Variablen
+   ========================================================================== */
+:root{--sidebar-w:248px;--topbar-h:62px}
+body.app{background:var(--bg-soft);margin:0}
+
+/* Layout grid */
+.app-shell{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+
+/* ---- Sidebar ---- */
+.app-sidebar{background:var(--blue-900);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.app-sidebar .brand{display:flex;align-items:center;gap:10px;padding:18px 20px;font-weight:800;color:#fff;font-size:1.08rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.app-sidebar .brand:hover{text-decoration:none}
+.app-nav{display:flex;flex-direction:column;padding:14px 12px;gap:3px;overflow-y:auto;flex:1}
+.app-nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,.82);font-weight:600;font-size:.95rem;transition:.15s}
+.app-nav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.app-nav a.active{background:linear-gradient(135deg,var(--blue-700),var(--green-700));color:#fff}
+.app-nav a .ic{flex:none;width:20px;text-align:center;font-size:1.05rem}
+.app-nav a .badge{margin-left:auto;background:var(--cta);color:#fff;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px}
+.app-nav .group-label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:14px 14px 6px}
+.app-sidebar .side-foot{padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem}
+.app-sidebar .side-foot .user{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.app-sidebar .side-foot .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green-500),var(--blue-600));flex:none;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.85rem}
+.app-sidebar .side-foot .user b{color:#fff;display:block;font-size:.88rem;line-height:1.2}
+.app-sidebar .side-foot .user span{color:rgba(255,255,255,.55);font-size:.76rem}
+.app-sidebar .side-foot a{color:rgba(255,255,255,.7)}
+
+/* ---- Main ---- */
+.app-main{display:flex;flex-direction:column;min-width:0}
+.app-topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;position:sticky;top:0;z-index:30}
+.app-topbar h1{font-size:1.15rem;margin:0;color:var(--blue-900)}
+.app-topbar .spacer{flex:1}
+.app-topbar .tb-btn{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.9rem;color:var(--blue-700);background:var(--blue-50);border:1px solid var(--blue-100);padding:8px 14px;border-radius:10px;cursor:pointer}
+.app-topbar .tb-btn:hover{background:var(--blue-100);text-decoration:none}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px;flex:none}
+.burger span{display:block;width:22px;height:2px;background:var(--blue-900);margin:5px 0;border-radius:2px}
+.app-content{padding:24px 22px 60px;max-width:1080px;width:100%}
+
+/* Backdrop for mobile sidebar */
+.app-backdrop{display:none;position:fixed;inset:0;background:rgba(11,42,74,.5);z-index:39}
+.app-backdrop.show{display:block}
+
+/* ---- Reusable panel ---- */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.panel-pad{padding:22px}
+.panel-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:1.1rem}
+.panel-head .spacer{flex:1}
+
+/* Stat cards */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:22px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm)}
+.stat-card .k{font-size:.82rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
+.stat-card .v{font-size:1.9rem;font-weight:800;color:var(--blue-900);line-height:1.1;margin-top:6px}
+.stat-card .d{font-size:.78rem;color:var(--green-700);font-weight:600;margin-top:2px}
+
+/* Section title */
+.sec-title{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+.sec-title h2{margin:0;font-size:1.2rem}
+.sec-title .spacer{flex:1}
+.sec-title a{font-size:.88rem;font-weight:600}
+
+/* Status chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip-new{background:var(--blue-50);color:var(--blue-700)}
+.chip-wait{background:#fff5e6;color:#b9690a}
+.chip-active{background:var(--green-100);color:var(--green-700)}
+.chip-done{background:#eef1f4;color:#5b6b7b}
+.chip-closed{background:#fdecec;color:#c0392b}
+
+/* Requests list */
+.req-list{display:flex;flex-direction:column;gap:0}
+.req-item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);transition:.12s}
+.req-item:last-child{border-bottom:0}
+.req-item:hover{background:var(--blue-50)}
+.req-item .thumb{width:64px;height:48px;border-radius:8px;object-fit:cover;background:var(--blue-100)}
+.req-item .meta b{color:var(--blue-900);font-size:.96rem;display:block}
+.req-item .meta span{color:var(--muted);font-size:.82rem}
+.req-item .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.req-item .right .date{font-size:.76rem;color:var(--muted)}
+
+/* Data table */
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{text-align:left;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:var(--blue-50)}
+.tbl .file{display:flex;align-items:center;gap:10px}
+.tbl .file .fi{width:34px;height:34px;border-radius:8px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue-700);font-size:.7rem;font-weight:800;flex:none}
+
+/* Download cards (alt layout) */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.dl-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.dl-card .fi{width:42px;height:42px;border-radius:10px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue-700);font-weight:800;font-size:.78rem}
+.dl-card h3{margin:0;font-size:1rem}
+.dl-card p{margin:0;font-size:.85rem;color:var(--muted);flex:1}
+.dl-card .dl-meta{font-size:.74rem;color:var(--muted)}
+
+/* Info / accordion cards */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.info-card .ic{width:46px;height:46px;border-radius:12px;background:var(--green-100);color:var(--green-700);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+.info-card h3{margin:0 0 6px;font-size:1.05rem}
+.info-card p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* Forms in app */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.app-field{margin-bottom:15px}
+.app-field label{display:block;font-size:.82rem;font-weight:700;color:var(--blue-900);margin-bottom:5px}
+.app-field input,.app-field textarea,.app-field select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:.97rem;font-family:inherit;background:#fff}
+.app-field input:focus,.app-field textarea:focus,.app-field select:focus{outline:0;border-color:var(--blue-600);box-shadow:0 0 0 3px var(--blue-100)}
+.app-field textarea{resize:vertical;min-height:110px}
+.app-field .hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+
+/* Banner / hint */
+.hint-banner{display:flex;gap:12px;align-items:flex-start;background:var(--green-100);border:1px solid #c9ecd6;border-radius:12px;padding:14px 16px;font-size:.9rem;color:#1c5e40;margin-bottom:20px}
+.hint-banner .ic{font-size:1.1rem;flex:none}
+.premium-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5b301,#ff7a18);color:#fff;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.02em}
+
+/* Empty state */
+.empty{text-align:center;padding:46px 20px;color:var(--muted)}
+.empty .e-ic{font-size:2.4rem;margin-bottom:10px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(11,42,74,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex;animation:fadeIn .2s ease}
+.modal-card{background:#fff;border-radius:var(--radius-lg);max-width:560px;width:100%;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto}
+.modal-card .m-head{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.modal-card .m-head h3{margin:0;font-size:1.15rem}
+.modal-card .m-head .x{margin-left:auto;background:none;border:0;font-size:1.5rem;color:var(--muted);cursor:pointer;line-height:1}
+.modal-card .m-body{padding:22px}
+.modal-card .m-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+
+/* Stepper (premium tool) */
+.steps-ind{display:flex;gap:8px;margin-bottom:22px}
+.steps-ind .si{flex:1;text-align:center;font-size:.8rem;font-weight:600;color:var(--muted);padding-bottom:10px;border-bottom:3px solid var(--line)}
+.steps-ind .si.active{color:var(--blue-700);border-color:var(--green-500)}
+.steps-ind .si.done{color:var(--green-700);border-color:var(--green-500)}
+
+/* Preview box */
+.preview-box{border:1px dashed var(--blue-100);border-radius:12px;padding:16px;background:var(--blue-50);display:flex;gap:14px;align-items:center}
+.preview-box img{width:84px;height:64px;object-fit:cover;border-radius:8px;background:var(--blue-100);flex:none}
+.preview-box .pb-meta b{color:var(--blue-900);display:block}
+.preview-box .pb-meta span{font-size:.84rem;color:var(--muted)}
+
+/* ---- Responsive ---- */
+@media(max-width:860px){
+  .app-shell{grid-template-columns:1fr}
+  .app-sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);transform:translateX(-100%);transition:transform .25s ease}
+  .app-sidebar.open{transform:translateX(0)}
+  .burger{display:block}
+  .form-row{grid-template-columns:1fr}
+  .req-item{grid-template-columns:52px 1fr;gap:12px}
+  .req-item .thumb{width:52px;height:40px}
+  .req-item .right{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+  .app-content{padding:18px 16px 80px}
+  /* hide less-critical table columns on phones */
+  .tbl .hide-sm{display:none}
+}

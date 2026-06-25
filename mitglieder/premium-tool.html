@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium-Kontakttool – Mitgliederbereich | mietkauf-angebote.de</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="../assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/member.css">
+</head>
+<body class="app">
+<div class="app-backdrop"></div>
+<div class="app-shell">
+
+  <aside class="app-sidebar">
+    <a href="/" class="brand"><span class="logo-mark">MK</span> mietkauf-angebote.de</a>
+    <nav class="app-nav">
+      <div class="group-label">Mein Bereich</div>
+      <a href="dashboard.html"><span class="ic">🏠</span>Übersicht</a>
+      <a href="anfragen.html"><span class="ic">📨</span>Meine Anfragen<span class="badge">3</span></a>
+      <a href="premium-tool.html" class="active"><span class="ic">⭐</span>Premium-Kontakttool</a>
+      <a href="downloads.html"><span class="ic">📁</span>Vertragsdokumente</a>
+      <a href="infobereich.html"><span class="ic">💡</span>Infobereich</a>
+    </nav>
+    <div class="side-foot">
+      <div class="user">
+        <div class="av">MM</div>
+        <div><b>Max Mustermann</b><span>Premium-Mitglied</span></div>
+      </div>
+      <a href="/premium/logout/">Abmelden →</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <button class="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+      <h1>Premium-Kontakttool</h1>
+      <span class="spacer"></span>
+      
+    </div>
+    <main class="app-content">
+      <div class="hint-banner"><span class="ic">⭐</span><div><span class="premium-badge">PREMIUM</span> &nbsp;Sie haben ein Objekt auf einem <b>anderen Portal</b> gefunden? Tragen Sie es hier ein – wir kontaktieren den Verkäufer und prüfen, ob ein <b>Mietkauf</b> möglich ist.</div></div>
+
+      <div class="panel panel-pad" data-stepper>
+        <div class="steps-ind">
+          <div class="si">1 · Objekt</div>
+          <div class="si">2 · Details</div>
+          <div class="si">3 · Bestätigung</div>
+        </div>
+
+        <form class="app-form" action="/premium/kontaktauftrag/" method="post">
+
+          <!-- Step 1 -->
+          <div data-step>
+            <div class="app-field"><label>Link zum Inserat (anderes Portal)</label><input name="quelle_url" type="url" placeholder="https://www.beispiel-portal.de/expose/123456" required><div class="hint">Fügen Sie die vollständige URL der Original-Anzeige ein.</div></div>
+            <div class="form-row">
+              <div class="app-field"><label>Portal / Quelle</label><input name="portal" type="text" placeholder="z. B. ImmoScout, Kleinanzeigen" required></div>
+              <div class="app-field"><label>Inserats-Nr. (optional)</label><input name="quelle_id" type="text" placeholder="z. B. 123456789"></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="btn btn--primary" data-next>Weiter →</button></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-step>
+            <div class="form-row">
+              <div class="app-field"><label>Objekttyp</label><select name="typ" required><option value="">Bitte wählen</option><option>Haus</option><option>Wohnung</option><option>Grundstück mit Bestand</option></select></div>
+              <div class="app-field"><label>Ort / PLZ</label><input name="ort" type="text" placeholder="z. B. 30159 Hannover" required></div>
+            </div>
+            <div class="form-row">
+              <div class="app-field"><label>Kaufpreis lt. Inserat (€)</label><input name="preis" type="text" inputmode="numeric" placeholder="z. B. 320000"></div>
+              <div class="app-field"><label>Wohnfläche (m²)</label><input name="flaeche" type="text" inputmode="numeric" placeholder="z. B. 140"></div>
+            </div>
+            <div class="app-field"><label>Verkäufer-Kontakt (falls bekannt)</label><input name="verkaeufer" type="text" placeholder="Name, Telefon oder Maklerbüro – optional"><div class="hint">Je mehr Infos, desto schneller können wir den Verkäufer erreichen.</div></div>
+            <div class="app-field"><label>Ihre Anmerkungen</label><textarea name="notiz" placeholder="z. B. Objekt steht seit Monaten zum Verkauf – evtl. offen für Mietkauf. Wunschlaufzeit 8–10 Jahre."></textarea></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px"><button type="button" class="btn btn--ghost" data-prev>← Zurück</button><button type="button" class="btn btn--primary" data-next>Weiter →</button></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-step>
+            <div class="preview-box" style="margin-bottom:18px">
+              <img src="../anzeigen/mietkauf-hannover-neues-townhouse-81901.jpg" alt="">
+              <div class="pb-meta"><b>Ihr Kontaktauftrag ist bereit</b><span>Wir prüfen das Inserat, kontaktieren den Verkäufer und melden uns mit dem Ergebnis bei Ihnen.</span></div>
+            </div>
+            <div class="app-field"><label>So dürfen wir Sie erreichen</label><input name="kontakt" type="text" placeholder="E-Mail oder Telefonnummer" required></div>
+            <label class="check" style="display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--muted);margin-bottom:14px"><input type="checkbox" name="dsgvo" required style="margin-top:3px"> Ich beauftrage mietkauf-angebote.de, den Verkäufer in meinem Interesse zu kontaktieren, und akzeptiere die <a href="/datenschutz">Datenschutzbestimmungen</a>.</label>
+            <div style="display:flex;justify-content:space-between"><button type="button" class="btn btn--ghost" data-prev>← Zurück</button><button type="submit" class="btn btn--cta">Kontaktauftrag absenden</button></div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="sec-title"><h2>Ihre laufenden Kontaktaufträge</h2></div>
+      <div class="panel">
+        <table class="tbl">
+          <thead><tr><th>Objekt</th><th class="hide-sm">Portal</th><th>Status</th><th class="hide-sm">Eingereicht</th></tr></thead>
+          <tbody>
+            <tr><td><b>Einfamilienhaus · 31515 Wunstorf</b></td><td class="hide-sm">ImmoScout</td><td><span class="chip chip-wait">Verkäufer kontaktiert</span></td><td class="hide-sm">20.06.2026</td></tr>
+            <tr><td><b>Doppelhaushälfte · 28832 Achim</b></td><td class="hide-sm">Kleinanzeigen</td><td><span class="chip chip-new">In Prüfung</span></td><td class="hide-sm">23.06.2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/member.js"></script>
+</body>
+</html>
