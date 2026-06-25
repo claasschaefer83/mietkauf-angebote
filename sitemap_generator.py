@@ -44,7 +44,7 @@ def load_objekte():
 
 def load_ratgeber():
     # TODO: aus CMS
-    beispiel = ["mietkauf-trotz-schufa","mietkauf-vs-kredit","mietkaufvertrag-checkliste"]
+    beispiel = ["ratgeber-mietkauf-trotz-schufa","mietkauf-vs-kredit","mietkaufvertrag-checkliste"]
     return [(f"/ratgeber/{x}/", "monthly", "0.6") for x in beispiel]
 
 # --- XML-Ausgabe -----------------------------------------------------------
